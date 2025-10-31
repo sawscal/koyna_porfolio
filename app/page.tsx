@@ -42,6 +42,8 @@ export default function Portfolio() {
   }, [isDark, mounted])
 
   const toggleTheme = () => setIsDark(!isDark)
+  const [activeButton, setActiveButton] = useState<string | null>(null)
+
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors">
@@ -88,10 +90,7 @@ export default function Portfolio() {
         {/* Hero Section */}
         <section className="mb-20">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 px-4 py-2 rounded-full text-sm font-medium mb-8 border border-emerald-200 dark:border-emerald-800">
-              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-              Open to Opportunities
-            </div>
+
             <h1 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white mb-8 tracking-tight">
               Software Engineer
             </h1>
@@ -101,10 +100,10 @@ export default function Portfolio() {
               patterns.
             </p>
             <div className="flex items-center justify-center gap-8 text-slate-500 dark:text-slate-400 mb-12">
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5" />
                 <span className="font-medium">Jabalpur, India</span>
-              </div>
+              </div> */}
               <div className="flex items-center gap-2">
                 <Briefcase className="w-5 h-5" />
                 <span className="font-medium">Computer Science Engineering</span>
@@ -112,15 +111,20 @@ export default function Portfolio() {
             </div>
             <div className="flex flex-wrap justify-center gap-4">
               <Button
-                size="lg"
-                className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900"
-                asChild
-              >
-                <a href="mailto:koynatiwari2911@gmail.com">
-                  <Mail className="w-5 h-5 mr-2" />
-                  Contact Me
-                </a>
-              </Button>
+  size="lg"
+  onClick={() => setActiveButton("contact")}
+  className={`border-slate-300 dark:border-slate-600 bg-transparent ${
+    activeButton === "contact" ? "text-white" : "text-slate-900 dark:text-slate-200"
+  }`}
+  variant="outline"
+  asChild
+>
+  <a href="mailto:koynatiwari2911@gmail.com">
+    <Mail className="w-5 h-5 mr-2" />
+    Contact Me
+  </a>
+</Button>
+
               <Button
                 variant="outline"
                 size="lg"
@@ -138,7 +142,7 @@ export default function Portfolio() {
                 className="border-slate-300 dark:border-slate-600 bg-transparent"
                 asChild
               >
-                <a href="https://linkedin.com/in/koyna-tiwari" target="_blank" rel="noreferrer">
+                <a href="https://www.linkedin.com/in/koyna-tiwari-5594352a3/" target="_blank" rel="noreferrer">
                   <Linkedin className="w-5 h-5 mr-2" />
                   LinkedIn
                 </a>
@@ -149,7 +153,7 @@ export default function Portfolio() {
                 className="border-slate-300 dark:border-slate-600 bg-transparent"
                 asChild
               >
-                <a href="https://github.com/koynatiwari" target="_blank" rel="noreferrer">
+                <a href="https://github.com/sawscal" target="_blank" rel="noreferrer">
                   <Github className="w-5 h-5 mr-2" />
                   GitHub
                 </a>
@@ -158,7 +162,7 @@ export default function Portfolio() {
           </div>
 
           {/* Professional Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+          {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
             <div className="text-center p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">80+</div>
               <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">Algorithm Problems Solved</div>
@@ -175,7 +179,7 @@ export default function Portfolio() {
               <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">1K+</div>
               <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">End Users Served</div>
             </div>
-          </div>
+          </div> */}
         </section>
 
         {/* Professional Experience */}
@@ -362,7 +366,7 @@ export default function Portfolio() {
                     className="border-slate-300 dark:border-slate-600 bg-transparent"
                     asChild
                   >
-                    <a href="https://github.com/koynatiwari/pingme" target="_blank" rel="noreferrer">
+                    <a href="https://github.com/sawscal/Pingme" target="_blank" rel="noreferrer">
                       <Github className="w-4 h-4 mr-2" />
                       Source Code
                     </a>
@@ -383,110 +387,177 @@ export default function Portfolio() {
             </Card>
 
             {/* InsightX Project */}
-            <Card className="bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 group border-slate-200 dark:border-slate-700">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold">IX</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      InsightX
-                    </h3>
-                    <p className="text-slate-500 dark:text-slate-400 font-medium">
-                      AI-Powered News Aggregation Platform
-                    </p>
-                  </div>
-                  <Badge
-                    variant="outline"
-                    className="border-green-300 text-green-700 dark:border-green-600 dark:text-green-300"
-                  >
-                    AI/ML
-                  </Badge>
-                </div>
-                <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                  Intelligent mobile news application featuring real-time content aggregation, machine learning-powered
-                  categorization, and comprehensive accessibility features including advanced text-to-speech
-                  functionality.
-                </p>
-                <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-8">
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
-                    <span>Real-time news aggregation with RESTful API integration</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
-                    <span>AI-powered content categorization and recommendation</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
-                    <span>Advanced accessibility with text-to-speech integration</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
-                    <span>Clean architecture with robust state management</span>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  <Badge
-                    variant="secondary"
-                    className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
-                  >
-                    Flutter
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
-                  >
-                    Dart
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
-                  >
-                    REST APIs
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
-                  >
-                    Firebase
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
-                  >
-                    Machine Learning
-                  </Badge>
-                </div>
-                <div className="flex gap-3">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-slate-300 dark:border-slate-600 bg-transparent"
-                    asChild
-                  >
-                    <a href="https://github.com/koynatiwari/insightx" target="_blank" rel="noreferrer">
-                      <Github className="w-4 h-4 mr-2" />
-                      Source Code
-                    </a>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-slate-300 dark:border-slate-600 bg-transparent"
-                    asChild
-                  >
-                    <a href="#" target="_blank" rel="noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      App Store
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+         <Card className="bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 group border-slate-200 dark:border-slate-700">
+  <CardContent className="p-8">
+    <div className="flex items-center gap-4 mb-6">
+      <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
+        <span className="text-white font-bold">IX</span>
+      </div>
+      <div className="flex-1">
+        <h3 className="text-2xl font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          InsightX
+        </h3>
+        <p className="text-slate-500 dark:text-slate-400 font-medium">
+          AI-Powered News Aggregation Platform
+        </p>
+      </div>
+      <Badge
+        variant="outline"
+        className="border-green-300 text-green-700 dark:border-green-600 dark:text-green-300"
+      >
+        AI/ML
+      </Badge>
+    </div>
+
+    <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+      Intelligent mobile news application featuring real-time content aggregation, machine learning-powered
+      categorization, and comprehensive accessibility features including advanced text-to-speech
+      functionality.
+    </p>
+
+    <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-8">
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
+        <span>Real-time news aggregation with RESTful API integration</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
+        <span>AI-powered content categorization and recommendation</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
+        <span>Advanced accessibility with text-to-speech integration</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-green-600 rounded-full"></div>
+        <span>Clean architecture with robust state management</span>
+      </div>
+    </div>
+
+    <div className="flex flex-wrap gap-2 mb-8">
+      <Badge
+        variant="secondary"
+        className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+      >
+        Flutter
+      </Badge>
+      <Badge
+        variant="secondary"
+        className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+      >
+        Dart
+      </Badge>
+      <Badge
+        variant="secondary"
+        className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+      >
+        REST APIs
+      </Badge>
+      <Badge
+        variant="secondary"
+        className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+      >
+        Firebase
+      </Badge>
+      <Badge
+        variant="secondary"
+        className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+      >
+        Machine Learning
+      </Badge>
+    </div>
+
+    <div className="flex gap-3">
+      <Button
+        variant="outline"
+        size="sm"
+        className="border-slate-300 dark:border-slate-600 bg-transparent"
+        asChild
+      >
+        <a href="https://github.com/sawscal/InshightX" target="_blank" rel="noreferrer">
+          <Github className="w-4 h-4 mr-2" />
+          Source Code
+        </a>
+      </Button>
+    </div>
+  </CardContent>
+</Card>
+
+{/* ---------------- PingMe Project ---------------- */}
+
+<Card className="bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 group border-slate-200 dark:border-slate-700">
+  <CardContent className="p-8">
+    <div className="flex items-center gap-4 mb-6">
+      <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center shadow-lg">
+        <span className="text-white font-bold">PM</span>
+      </div>
+      <div className="flex-1">
+        <h3 className="text-2xl font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          PingMe
+        </h3>
+        <p className="text-slate-500 dark:text-slate-400 font-medium">
+          Real-Time Chat Application
+        </p>
+      </div>
+      <Badge
+        variant="outline"
+        className="border-blue-300 text-blue-700 dark:border-blue-600 dark:text-blue-300"
+      >
+        Full Stack
+      </Badge>
+    </div>
+
+    <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+      A secure and scalable real-time messaging platform with Firebase integration, responsive UI, and message encryption.
+    </p>
+
+    <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-8">
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+        <span>End-to-end encryption for user chats</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+        <span>Real-time updates with Firebase Firestore</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+        <span>Cross-platform compatibility and responsive UI</span>
+      </div>
+    </div>
+
+    <div className="flex flex-wrap gap-2 mb-8">
+      <Badge variant="secondary" className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+        Flutter
+      </Badge>
+      <Badge variant="secondary" className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+        Firebase
+      </Badge>
+      <Badge variant="secondary" className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+        WebSockets
+      </Badge>
+      <Badge variant="secondary" className="bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+        Cloud Firestore
+      </Badge>
+    </div>
+
+    <div className="flex gap-3">
+      <Button
+        variant="outline"
+        size="sm"
+        className="border-slate-300 dark:border-slate-600 bg-transparent"
+        asChild
+      >
+        <a href="https://github.com/sawscal/PingMe" target="_blank" rel="noreferrer">
+          <Github className="w-4 h-4 mr-2" />
+          Source Code
+        </a>
+      </Button>
+    </div>
+  </CardContent>
+</Card>
+</div>
+</section>
 
         {/* Technical Expertise */}
         <section id="skills" className="mb-20 scroll-mt-20">
@@ -668,9 +739,9 @@ export default function Portfolio() {
                 </p>
                 <p className="text-slate-500 dark:text-slate-400 mb-6">2022 - 2026 • Jabalpur, India</p>
                 <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
-                  <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                  {/* <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
                     Previous Education: Delhi Public School Udaipur (Physics, Chemistry, Mathematics - 2022)
-                  </p>
+                  </p> */}
                 </div>
               </CardContent>
             </Card>
